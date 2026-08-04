@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+history.json
+results/temp_uploads/
+results/*.xlsx
+.DS_Store

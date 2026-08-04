@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOKEN-77 // Vintage AI Tokenizer & Multilingual Efficiency Terminal</title>
+    
+    <!-- Retro Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Retro CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <!-- Chart.js for Dashboard Graphics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="crt-screen">
+
+    <!-- CRT Scanline & Screen Flicker Effect Overlay -->
+    <div class="scanlines"></div>
+    <div class="pipboy-vignette"></div>
+
+    <!-- Main Outer Terminal Cabinet -->
+    <div class="terminal-container">
+        <div class="pipboy-left-rail" aria-hidden="true">
+            <span>STAT</span>
+            <span>INV</span>
+            <span>DATA</span>
+            <span>RAD</span>
+        </div>
+        <div class="pipboy-right-dials" aria-hidden="true">
+            <div class="dial dial-a"></div>
+            <div class="dial dial-b"></div>
+            <div class="dial dial-c"></div>
+        </div>
+        
+        <!-- Retro Header Panel -->
+        <header class="retro-header">
+            <div class="header-brand">
+                <div class="terminal-badge">
+                    <i class="fa-solid fa-terminal"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>TOKEN-77 <span>TERMINAL</span></h1>
+                    <p class="tagline">[ SYSTEM: MULTI-MODEL LLM BPE ANALYZER v1984.7 ]</p>
+                </div>
+            </div>
+
+            <!-- Vintage Hardware Status Lamps & Model Selector -->
+            <div class="hardware-status-panel">
+                <div class="model-pills">
+                    <span class="pill gpt4o"><i class="fa-solid fa-square-poll-vertical"></i> GPT-4o</span>
+                    <span class="pill claude"><i class="fa-solid fa-microchip"></i> CLAUDE-3.5</span>
+                    <span class="pill gemini"><i class="fa-solid fa-memory"></i> GEMINI-1.5</span>
+                    <span class="pill llama"><i class="fa-solid fa-server"></i> LLAMA-3.1</span>
+                </div>
+
+                <button id="history-toggle-btn" class="retro-btn btn-archive" title="Open Mainframe Archive">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>ARCHIVE</span>
+                    <span id="history-badge" class="retro-badge">0</span>
+                </button>
+                <button id="sound-toggle-btn" class="retro-btn btn-sound" title="Toggle Pip-Boy sound effects">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>SFX ON</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Terminal Screen Feed -->
+        <main class="chat-wrapper">
+            <div id="chat-feed" class="chat-feed">
+                <!-- Welcome Retro Terminal Screen -->
+                <div class="welcome-card" id="welcome-card">
+                    <div class="terminal-prompt-header">
+                        <span>*** COMPUTATION MATRIX INITIALIZED ***</span>
+                    </div>
+                    <h2>&gt; TOKEN EFFICIENCY & MULTILINGUAL ANALYZER</h2>
+                    <p>SYSTEM READY. Enter any text prompt into the input terminal below to calculate subword token counts across major LLM architectures (GPT-4o, Claude, Gemini, Llama) and test token compression efficiency across multiple human languages.</p>
+
+                    <!-- Quick Preset Chips -->
+                    <div class="presets-section">
+                        <span class="preset-label">&gt; SELECT SAMPLE DATASET:</span>
+                        <div class="preset-chips">
+                            <button class="preset-btn" data-text="Create a REST API function in Python to process asynchronous user payments securely.">
+                                <i class="fa-solid fa-code"></i> [DS-01] PYTHON REST API
+                            </button>
+                            <button class="preset-btn" data-text="Hola! Podrías explicarme la teoría de la relatividad de forma sencilla y concisa?">
+                                <i class="fa-solid fa-language"></i> [DS-02] SPANISH PHYSICS
+                            </button>
+                            <button class="preset-btn" data-text="Gostaria de agendar uma reunião importante para discutir o novo projeto de desenvolvimento de software na próxima semana.">
+                                <i class="fa-solid fa-file-lines"></i> [DS-03] PORTUGUESE REQUEST
+                            </button>
+                            <button class="preset-btn" data-text="Explain the concept of quantum computing in simple terms for a beginner.">
+                                <i class="fa-solid fa-atom"></i> [DS-04] QUANTUM COMPUTING
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Excel Batch Ingestion -->
+                    <div class="excel-ingestion-section">
+                        <span class="preset-label" style="margin-top: 1.5rem; display: block; border-top: 1px dashed var(--green-vintage); padding-top: 1rem;">
+                            &gt; EXCEL BATCH INGESTION (HU-012)
+                        </span>
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--green-vintage); font-family: var(--font-mono);">
+                                <input type="checkbox" id="optent-tokens-toggle" checked>
+                                <span>OPTIMIZE TOKENS (TRANSLATION)</span>
+                            </label>
+                        </div>
+                        <div id="excel-progress-container" style="display: none; margin-top: 1rem;">
+                            <div class="progress-bar-bg">
+                                <div id="excel-progress-fill" class="progress-bar-fill" style="width: 0%; background-color: var(--amber-bright);"></div>
+                            </div>
+                            <div id="excel-status-text" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--amber-dim); font-family: var(--font-mono);">Initiating...</div>
+                        </div>
+                        <div id="excel-results-container" style="display: none; margin-top: 1rem; padding: 1rem; border: 1px solid var(--green-vintage); background: rgba(0, 255, 0, 0.05); font-family: var(--font-mono); color: var(--green-vintage);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Terminal Input Footer -->
+        <footer class="chat-footer">
+            <div class="input-container">
+                <div class="input-prompt-symbol">&gt;</div>
+                <textarea id="prompt-input" placeholder="TYPE COMMAND OR PROMPT HERE..." rows="2"></textarea>
+                
+                <div class="input-actions">
+                    <div class="input-char-count" id="input-char-count">0 CHARACTERS</div>
+                    <div class="footer-btn-group">
+                        <input type="file" id="excel-file-input" accept=".xlsx,.csv" style="display: none;" />
+                        <button id="excel-process-btn" class="retro-btn btn-archive" style="color: var(--green-vintage); border-color: var(--green-vintage);" title="Process Excel Batch">
+                            <i class="fa-solid fa-file-excel"></i>
+                            <span>EXCEL (HU-012)</span>
+                        </button>
+                        <button id="mejorar-btn" class="retro-btn btn-mejorar" title="Mejorar Prompt con IA local">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>MEJORAR PROMPT</span>
+                        </button>
+                        <button id="send-btn" class="retro-btn btn-execute">
+                            <span>EXECUTE</span>
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Retro Mainframe Archive Drawer -->
+    <div id="history-drawer" class="history-drawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-tape"></i> MAINFRAME ARCHIVE LOGS</h3>
+            <button id="close-drawer-btn" class="btn-icon"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="drawer-body">
+            <div class="drawer-actions">
+                <button id="clear-history-btn" class="retro-btn btn-danger-retro">
+                    <i class="fa-solid fa-eraser"></i> PURGE ALL LOGS
+                </button>
+            </div>
+            <div id="history-list" class="history-list">
+                <!-- History Items rendered via JS -->
+            </div>
+        </div>
+    </div>
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+
+    <!-- ============================ -->
+    <!-- VAULT-BOY BOT MASCOT (idle)  -->
+    <!-- ============================ -->
+    <div id="vaultboy-mascot" class="vaultboy-mascot" title="TOKEN-77 unit online">
+        <!-- Pip-Boy style monochrome Vault-Boy drawn with inline SVG (no neon) -->
+        <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- hair tuft -->
+            <path d="M48 22 Q60 6 72 22 Q66 16 60 18 Q54 16 48 22 Z" fill="#ffb000"/>
+            <!-- head -->
+            <circle cx="60" cy="34" r="16" fill="#ffb000"/>
+            <!-- eyes -->
+            <circle cx="54" cy="33" r="2.4" fill="#0e0a06"/>
+            <circle cx="66" cy="33" r="2.4" fill="#0e0a06"/>
+            <!-- smile -->
+            <path d="M52 40 Q60 46 68 40" stroke="#0e0a06" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- neck -->
+            <rect x="56" y="48" width="8" height="6" fill="#ffb000"/>
+            <!-- body / jumpsuit -->
+            <path d="M40 54 Q60 50 80 54 L84 96 Q60 102 36 96 Z" fill="#ffb000"/>
+            <!-- collar -->
+            <path d="M50 54 Q60 58 70 54 L68 60 Q60 62 52 60 Z" fill="#8c5300"/>
+            <!-- belt -->
+            <rect x="40" y="86" width="44" height="5" fill="#8c5300"/>
+            <!-- buckle -->
+            <rect x="56" y="86" width="8" height="5" fill="#16100a"/>
+            <!-- left arm -->
+            <path d="M40 58 L28 80 Q30 86 36 84 L42 64 Z" fill="#ffb000"/>
+            <!-- right arm raised (thumb up) -->
+            <path d="M80 58 L92 38 Q98 36 96 44 L84 64 Z" fill="#ffb000"/>
+            <!-- thumb -->
+            <circle cx="93" cy="38" r="4" fill="#ffb000"/>
+            <!-- number '77' on chest -->
+            <text x="60" y="78" text-anchor="middle" font-family="VT323, monospace" font-size="16" fill="#16100a">77</text>
+        </svg>
+        <div class="mascot-label">TOKEN-77 UNIT</div>
+    </div>
+
+    <!-- ============================ -->
+    <!-- MEJORAR PROMPT MODAL         -->
+    <!-- ============================ -->
+    <div id="mejorar-overlay" class="mejorar-overlay" aria-hidden="true">
+        <div id="mejorar-modal" class="mejorar-modal" role="dialog" aria-labelledby="mejorar-title">
+
+            <!-- Modal Header -->
+            <div class="mejorar-header">
+                <div class="mejorar-title-row">
+                    <!-- small vaultboy in header -->
+                    <svg class="mejorar-bot-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M24 11 Q30 3 36 11 Q33 8 30 9 Q27 8 24 11 Z" fill="#ffb000"/>
+                        <circle cx="30" cy="17" r="9" fill="#ffb000"/>
+                        <circle cx="27" cy="16" r="1.4" fill="#0e0a06"/>
+                        <circle cx="33" cy="16" r="1.4" fill="#0e0a06"/>
+                        <path d="M26 20 Q30 23 34 20" stroke="#0e0a06" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                        <rect x="28" y="24" width="4" height="3" fill="#ffb000"/>
+                        <path d="M19 27 Q30 25 41 27 L43 50 Q30 53 17 50 Z" fill="#ffb000"/>
+                        <text x="30" y="42" text-anchor="middle" font-family="VT323, monospace" font-size="9" fill="#0e0a06">77</text>
+                    </svg>
+                    <h2 id="mejorar-title">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> MEJORAR PROMPT
+                        <span class="mejorar-sub">/ IA LOCAL :: OLLAMA LLAMA3.2</span>
+                    </h2>
+                </div>
+                <button id="mejorar-close" class="btn-icon" title="Cerrar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- ORIGINAL PROMPT -->
+            <div class="mejorar-section">
+                <div class="mejorar-label">> PROMPT ORIGINAL:</div>
+                <div id="mejorar-original" class="mejorar-original-box">—</div>
+            </div>
+
+            <!-- TEMPERATURE CONTROL -->
+            <div class="mejorar-section">
+                <div class="mejorar-label">
+                    > TEMPERATURA:
+                    <span id="mejorar-temp-val" class="mejorar-temp-val">0.70</span>
+                </div>
+                <input id="mejorar-temp" type="range" min="0" max="2" step="0.05" value="0.7"
+                       class="mejorar-temp-slider" aria-label="Temperature">
+                <div class="temp-graphic" id="temp-graphic" aria-hidden="true">
+                    <div class="temp-grid"></div>
+                    <div class="temp-bars" id="temp-bars">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="temp-readout">
+                        <strong id="temp-readout-label">STABLE</strong>
+                        <small id="temp-readout-note">controlled rewrite</small>
+                    </div>
+                </div>
+                <div class="mejorar-temp-meter">
+                    <span>0.0 PRECISO</span>
+                    <span>1.0 EQUILIBRADO</span>
+                    <span>2.0 CREATIVO</span>
+                </div>
+                <div class="mejorar-temp-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    La <strong>temperatura</strong> controla la aleatoriedad de la IA local: valores bajos
+                    (~0.0-0.3) producen respuestas deterministas, conservadoras y fieles al prompt original;
+                    valores altos (~1.3-2.0) generan reescrituras más creativas, arriesgadas y variadas pero
+                    pueden alterar el sentido. <em>Recomendado: 0.6-0.8 para mejorar manteniendo el significado.</em>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTON -->
+            <div class="mejorar-section">
+                <button id="mejorar-run" class="retro-btn btn-mejorar btn-run-mejorar">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>EJECUTAR MEJORA LOCAL</span>
+                </button>
+                <span id="mejorar-model-status" class="mejorar-model-status"></span>
+            </div>
+
+            <!-- IMPROVED PROMPT RESULT -->
+            <div class="mejorar-section">
+                <div class="mejorar-label">> PROMPT MEJORADO:</div>
+                <div id="mejorar-improved" class="mejorar-improved-box">
+                    <span class="mejorar-placeholder">— Aún no ejecutado. Pulsa EJECUTAR MEJORA LOCAL —</span>
+                </div>
+            </div>
+
+            <!-- EXPLANATION FROM BOT -->
+            <div class="mejorar-section">
+                <div class="mejorar-label">
+                    > LO QUE MEJORÓ LA IA (Vault-Boy explica):
+                </div>
+                <div id="mejorar-explanation" class="mejorar-explanation-box">
+                    —
+                </div>
+            </div>
+
+            <!-- MINI FOLLOW-UP CHAT -->
+            <div class="mejorar-section mejorar-chat-section">
+                <div class="mejorar-label">> CHAT: AÑADE MÁS FEATURES AL PROMPT:</div>
+
+                <div class="mejorar-chat-input-row">
+                    <input id="mejorar-chat-input" type="text"
+                           placeholder="Ej: añade 2 ejemplos, hazlo técnico, cambia a español..."
+                           class="mejorar-chat-input">
+                    <button id="mejorar-chat-send" class="retro-btn btn-mejorar" disabled>
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>ENVIAR</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- APPLY IMPROVED PROMPT TO MAIN CHAT -->
+            <div class="mejorar-section">
+                <button id="mejorar-use" class="retro-btn btn-execute" disabled>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    <span>USAR PROMPT MEJORADO EN EXECUTE</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vault-Boy local model loading sequence -->
+    <div id="vaultboy-loading" class="vaultboy-loading" aria-hidden="true">
+        <div class="loading-card">
+            <div class="loading-vaultboy">
+                <svg viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path class="vb-hair" d="M72 30 Q90 8 108 30 Q99 22 90 24 Q81 22 72 30 Z"/>
+                    <circle class="vb-skin" cx="90" cy="45" r="24"/>
+                    <circle class="vb-eye" cx="81" cy="42" r="3"/>
+                    <circle class="vb-eye" cx="99" cy="42" r="3"/>
+                    <path class="vb-smile" d="M78 54 Q90 63 102 54"/>
+                    <rect class="vb-skin" x="84" y="68" width="12" height="8"/>
+                    <path class="vb-body" d="M58 78 Q90 68 122 78 L132 148 Q90 162 48 148 Z"/>
+                    <path class="vb-belt" d="M56 129 L124 129 L124 137 L56 137 Z"/>
+                    <path class="vb-arm-left" d="M59 85 L37 118 Q39 128 50 126 L68 94 Z"/>
+                    <path class="vb-arm-right" d="M121 85 L146 72 Q155 75 148 84 L127 102 Z"/>
+                    <circle class="vb-hand" cx="149" cy="72" r="7"/>
+                    <text class="vb-number" x="90" y="118" text-anchor="middle">77</text>
+                </svg>
+            </div>
+            <div class="loading-copy">
+                <h3>VAULT-TEC LOCAL AI UNIT</h3>
+                <p id="loading-status-text">Booting llama3.2 optimization core...</p>
+            </div>
+            <div class="loading-progress">
+                <span></span>
+            </div>
+            <div class="loading-steps">
+                <span>SCAN PROMPT</span>
+                <span>MINIFY TOKENS</span>
+                <span>VERIFY INTENT</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Retro Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
